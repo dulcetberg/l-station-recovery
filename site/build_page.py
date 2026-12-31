@@ -260,6 +260,12 @@ def build():
     b = t.index('<aside class="blog-sidebar"') + len('<aside class="blog-sidebar"')
     t = t[:a] + middle + t[b:]
 
+    # invisible visit count (no cookies), same GoatCounter account as the CTA elevator page.
+    # Added 2026-12-31 because this page was posted to Reddit; pages get the counter when they're promoted.
+    COUNTER = '<script data-goatcounter="https://bergstromgis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+    if "gc.zgo.at/count.js" not in t:
+        i = t.rindex("</body>")
+        t = t[:i] + "<!-- invisible visit count (no cookies) -->\n" + COUNTER + "\n" + t[i:]
     PAGE.write_text(t)
     print(f"wrote {PAGE} ({len(t):,} bytes) and {len(list(ASSETS.iterdir()))} assets")
 
