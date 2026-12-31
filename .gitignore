@@ -1,0 +1,5 @@
+# Raw daily counts: anyone can re-download them (the notebook does), about 60 MB.
+data/raw/
+.ipynb_checkpoints/
+.DS_Store
+__pycache__/
