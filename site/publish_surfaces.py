@@ -108,6 +108,21 @@ def sitemap():
     return "sitemap.xml: page added"
 
 
+def more_stories():
+    # Regenerates the "More stories" list from blog.html. A new story needs a
+    # topic added to TOPICS in that script, or it only shows up as "newest".
+    import subprocess, sys
+    tool = DOCS.parent / "tools" / "more_stories.py"
+    return subprocess.run([sys.executable, str(tool)], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def seo_meta():
+    # Google Discover metadata (large image preview + Article data) on every page.
+    import subprocess, sys
+    tool = DOCS.parent / "tools" / "add_seo_meta.py"
+    return subprocess.run([sys.executable, str(tool)], capture_output=True, text=True, check=True).stdout.strip()
+
+
 if __name__ == "__main__":
-    for step in (blog, rss, homepage, calendar, personal, sitemap):
+    for step in (blog, rss, homepage, calendar, more_stories, personal, sitemap, seo_meta):
         print(step())

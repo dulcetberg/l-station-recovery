@@ -30,9 +30,13 @@ SRC = "Data: CTA 'L' station entries, City of Chicago data portal. January to Oc
 # bergstromgis.com brand tokens (orange + blue validated on this background for the rideshare post)
 BG, TEXT, SUB, MUTED, LAND = "#120D0B", "#F1E7D6", "#D8CAB4", "#B4A28C", "#2A201B"
 ORANGE, BLUE, DIMBAR = "#e76624", "#4a9ad6", "#4a3a30"
-STEPS = ["#5a2a12", "#93401a", "#c9581f", "#f08a4b", "#fbc597"]      # under 50% ... 80-100%, dark to light
-BINS = [0, 0.5, 0.6, 0.7, 0.8, 1.0]
-BIN_LABELS = ["under 50%", "50 to 60%", "60 to 70%", "70 to 80%", "80 to 100%"]
+# Orange = furthest behind, gray = about the system average (64%), cream = close but still below 2019,
+# blue ONLY for stations busier than 2019. Redone twice on 2026-12-31 after r/CTA readers said the colors
+# were hard to read (first: all orange/brown; then: pale blue for 70-100% read as "above 2019").
+# Checked with the dataviz validator on BG, all pairs: CVD and normal-vision separation pass, all 3:1+ contrast.
+STEPS = ["#d24e18", "#f39a5e", "#8c847c", "#ddd6cb", "#3b97ea"]
+BINS = [0, 0.5, 0.6, 0.7, 1.0]
+BIN_LABELS = ["under 50%", "50 to 60%", "60 to 70%", "70 to 100%", "busier than 2019"]
 HALO = [pe.withStroke(linewidth=3, foreground=BG)]
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": TEXT, "axes.edgecolor": MUTED,
                      "xtick.color": MUTED, "ytick.color": MUTED, "axes.labelcolor": MUTED,
@@ -63,9 +67,7 @@ def pct(v):
 
 
 def color_for(v):
-    if v >= 1:
-        return BLUE
-    return STEPS[np.digitize(v, BINS[1:-1])]
+    return STEPS[np.digitize(v, BINS[1:])]
 
 
 # ---------- 1. the system since 2001 ----------
@@ -139,7 +141,6 @@ def draw_map(ax, labels=True, legend=True, size=1.0):
     if legend:
         h = [Line2D([], [], marker="o", ls="", ms=8, markerfacecolor=c, markeredgecolor=BG, label=l)
              for c, l in zip(STEPS, BIN_LABELS)]
-        h.append(Line2D([], [], marker="o", ls="", ms=8, markerfacecolor=BLUE, markeredgecolor=BG, label="busier than 2019"))
         leg = ax.legend(handles=h, title="Weekday entries,\n2026 vs 2019", loc="lower left", frameon=False,
                         fontsize=8, title_fontsize=8.5, labelcolor=SUB)
         leg.get_title().set_color(SUB)
@@ -224,7 +225,7 @@ def hero():
     fig.text(0.05, 0.78, "Which 'L' stations\ncame back?", fontsize=21, weight="bold", color=TEXT, va="top")
     fig.text(0.05, 0.5, f"Weekday riders at each station, 2026 vs 2019.\nAll stations: weekdays {pct(last['weekday_vs_2019'])}, weekends {pct(we)}.",
              fontsize=9, color=SUB, va="top")
-    for i, (c, l) in enumerate(zip(STEPS + [BLUE], BIN_LABELS + ["busier than 2019"])):
+    for i, (c, l) in enumerate(zip(STEPS, BIN_LABELS)):
         fig.text(0.07 + (i // 3) * 0.17, 0.33 - (i % 3) * 0.055, "●", color=c, fontsize=11, va="center")
         fig.text(0.095 + (i // 3) * 0.17, 0.33 - (i % 3) * 0.055, l, color=SUB, fontsize=8, va="center")
     fig.text(0.05, 0.06, "bergstromgis.com", fontsize=8, color=MUTED)

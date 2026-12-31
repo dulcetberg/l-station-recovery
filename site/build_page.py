@@ -48,7 +48,7 @@ FIGURES = {
         "and Morgan (108 percent) are busier than in 2019. O'Hare is at 88 percent. The Blue Line's Forest Park "
         "branch stations west of downtown are under 50 percent, Forest Park itself 38 percent, and Monroe/State "
         "in the Loop is at 44 percent.",
-        "142 stations open through both periods. Bigger dot = busier in 2019."),
+        "142 stations open through both periods. Bigger dot = busier in 2019. Orange = furthest behind, gray = about average, cream = close to 2019, blue = busier than 2019."),
     "[CHART: STATIONS]": ("stations_dark.png", "04-stations.webp", "",
         "Bar chart of the eight stations that came back most and the eight that came back least, weekday entries "
         "2026 as a share of 2019, among stations with at least 1,000 a day in 2019. Most: Cermak-Chinatown 119 "
