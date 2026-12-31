@@ -21,7 +21,7 @@ PAGE = SITE / "work" / f"{SLUG}.html"
 ASSETS = SITE / SLUG
 CARD = SITE / "images" / f"{SLUG}.jpg"
 URL = f"https://bergstromgis.com/work/{SLUG}.html"
-REPO = None      # set to the GitHub URL once the repo exists, then rebuild
+REPO = "https://github.com/dulcetberg/l-station-recovery"
 FIG = ROOT / "figures"
 
 DESCRIPTION = ("Nearly seven years after COVID, Chicagoans ride the 'L' on weekends almost as much as in 2019, but "
